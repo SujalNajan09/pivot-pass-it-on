@@ -21,53 +21,10 @@ Nothing here is a static mockup — every button in the UI calls a real API.
   same Express server. Pages: login/signup, dashboard, browse & filter
   marketplace, item detail page, list-a-new-item form with multi-photo
   upload, real-time messages/chat, and student profiles.
-- **AI helpers**: a fair-price suggestion engine (category + condition based
-  heuristic pricing model) and a small natural-language search parser that
-  understands queries like *"cheap physics textbook under 500"*.
-- **Seed data**: five demo student accounts and ~19 realistic listings so the
-  app feels alive the moment you open it.
 
-## Quick start
-
-Requires [Node.js](https://nodejs.org) 18+.
-
-```bash
-cd pivot
-npm install        # only needed if you deleted node_modules
-node server.js
-```
-
-Then open **http://localhost:4000** in your browser.
-
-The `node_modules` folder is already included in this zip, so in most cases
-you can skip straight to `node server.js`.
-
-### Demo accounts
-
-The database ships pre-seeded. Log in with any of these (all use the same
-password):
-
-| Email | Password |
-|---|---|
-| alex.r@vit.ac.in | password123 |
-| sarah.k@vit.ac.in | password123 |
-| david.k@vit.ac.in | password123 |
-| anjali.r@vit.ac.in | password123 |
-| miller@vit.ac.in | password123 |
-
-Or click **Sign Up** on the login screen to create a brand new verified
+Click **Sign Up** on the login screen to create a brand new verified
 student account.
 
-### Resetting the demo data
-
-```bash
-node seed.js
-```
-
-This wipes `data/db.json` and regenerates the original demo students and
-listings — handy before a live demo/pitch.
-
----
 
 ## How the pieces fit together
 
