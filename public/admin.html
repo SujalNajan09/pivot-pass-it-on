@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Developer Panel — Pivot</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <div class="page container">
+    <div class="row between" style="margin-bottom:6px; align-items:flex-start;">
+      <div>
+        <h1 class="section-title" style="margin-bottom:4px;">Developer Panel</h1>
+        <p class="muted small">Full edit/delete access to every user, listing, chat and review on Pivot.</p>
+      </div>
+      <span class="admin-pill">Developer</span>
+    </div>
+
+    <div class="admin-tabs" style="margin-top:24px;">
+      <button class="active" data-tab="users">Users</button>
+      <button data-tab="listings">Listings</button>
+      <button data-tab="conversations">Chats</button>
+      <button data-tab="reviews">Reviews</button>
+    </div>
+
+    <div class="card" style="padding:8px; overflow-x:auto;" id="admin-content">
+      <div class="skeleton" style="height:200px; margin:16px;"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/cards.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pivot — Pass It On</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-visual">
+      <a href="/index.html" class="brand" style="color:#fff">
+        <span class="brand-mark" style="background:rgba(255,255,255,0.18)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+        </span>
+        Pivot
+      </a>
+      <div>
+        <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; opacity:0.75; margin-bottom:10px;">Pass It On</div>
+        <h1 class="display" style="font-size:2.8rem; line-height:1.08; max-width:460px; margin-bottom:10px;">Pivot</h1>
+        <h2 style="font-family:'Sora','Inter',sans-serif; font-weight:600; font-size:1.25rem; opacity:0.92; max-width:440px; margin:0 0 18px; line-height:1.4;">Your trusted, campus-only marketplace</h2>
+        <p style="font-size:1.05rem; opacity:0.85; max-width:420px; line-height:1.6;">
+          A smarter way for students to exchange, rent, donate, borrow, and resell campus essentials. Every account is verified with an official college email, so you're only ever trading with real students on your campus.
+        </p>
+        <div class="row gap-24" style="margin-top:36px;">
+          <div>
+            <div class="display" style="font-size:1.7rem;">100%</div>
+            <div style="opacity:0.75; font-size:0.85rem;">Verified students</div>
+          </div>
+          <div>
+            <div class="display" style="font-size:1.7rem;">Zero</div>
+            <div style="opacity:0.75; font-size:0.85rem;">Platform fees</div>
+          </div>
+          <div>
+            <div class="display" style="font-size:1.7rem;">On-campus</div>
+            <div style="opacity:0.75; font-size:0.85rem;">Safe meetups</div>
+          </div>
+        </div>
+      </div>
+      <div style="opacity:0.6; font-size:0.8rem; position:relative; z-index:1;">© 2026 Pivot — built for the campus community.</div>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-box">
+        <div class="tab-switch">
+          <button id="tab-login" class="active">Log In</button>
+          <button id="tab-signup">Sign Up</button>
+        </div>
+
+        <!-- LOGIN -->
+        <form id="login-form">
+          <h2 style="margin-bottom:6px;">Welcome back</h2>
+          <p class="muted small" style="margin-bottom:24px;">Log in with your verified college account.</p>
+          <div class="field">
+            <label>College email</label>
+            <input type="email" id="login-email" placeholder="you@university.edu" required />
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="••••••••" required />
+          </div>
+          <div id="login-error" class="error-text" style="display:none;"></div>
+          <button class="btn btn-primary btn-block" type="submit">Log In</button>
+        </form>
+
+        <!-- SIGNUP -->
+        <form id="signup-form" style="display:none;">
+          <h2 style="margin-bottom:6px;">Create your account</h2>
+          <p class="muted small" style="margin-bottom:24px;">Join your verified campus marketplace.</p>
+          <div class="field">
+            <label>Full name</label>
+            <input type="text" id="signup-name" placeholder="Alex Rivera" required />
+          </div>
+          <div class="field">
+            <label>College email</label>
+            <input type="email" id="signup-email" placeholder="you@yourcollege.ac.in" required />
+            <div class="hint">We verify your official college email so Pivot stays a trusted, campus-only marketplace — one account per college email.</div>
+          </div>
+          <div class="row gap-12">
+            <div class="field" style="flex:1;">
+              <label>University</label>
+              <input type="text" id="signup-university" placeholder="VIT" required />
+            </div>
+            <div class="field" style="flex:1;">
+              <label>Department</label>
+              <input type="text" id="signup-department" placeholder="Computer Science" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Year</label>
+            <input type="text" id="signup-year" placeholder="e.g. 2nd Year" />
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="signup-password" placeholder="At least 6 characters" required minlength="6" />
+          </div>
+          <div class="field">
+            <label>Developer code <span class="muted">(optional — leave blank if you're a student)</span></label>
+            <input type="text" id="signup-devcode" placeholder="Only for site developers" autocomplete="off" />
+          </div>
+          <div id="signup-error" class="error-text" style="display:none;"></div>
+          <button class="btn btn-primary btn-block" type="submit">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    if (Pivot.isLoggedIn()) window.location.href = "/dashboard.html";
+
+    const tabLogin = document.getElementById("tab-login");
+    const tabSignup = document.getElementById("tab-signup");
+    const loginForm = document.getElementById("login-form");
+    const signupForm = document.getElementById("signup-form");
+
+    tabLogin.onclick = () => { tabLogin.classList.add("active"); tabSignup.classList.remove("active"); loginForm.style.display = "block"; signupForm.style.display = "none"; };
+    tabSignup.onclick = () => { tabSignup.classList.add("active"); tabLogin.classList.remove("active"); signupForm.style.display = "block"; loginForm.style.display = "none"; };
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("login-error");
+      errEl.style.display = "none";
+      try {
+        const { token, user } = await Pivot.api("/auth/login", {
+          method: "POST",
+          body: {
+            email: document.getElementById("login-email").value,
+            password: document.getElementById("login-password").value
+          }
+        });
+        Pivot.setSession(token, user);
+        window.location.href = "/dashboard.html";
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.style.display = "block";
+      }
+    });
+
+    signupForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("signup-error");
+      errEl.style.display = "none";
+      try {
+        const { token, user } = await Pivot.api("/auth/register", {
+          method: "POST",
+          body: {
+            name: document.getElementById("signup-name").value,
+            email: document.getElementById("signup-email").value,
+            university: document.getElementById("signup-university").value,
+            department: document.getElementById("signup-department").value,
+            year: document.getElementById("signup-year").value,
+            password: document.getElementById("signup-password").value,
+            devCode: document.getElementById("signup-devcode").value
+          }
+        });
+        Pivot.setSession(token, user);
+        window.location.href = "/dashboard.html";
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>

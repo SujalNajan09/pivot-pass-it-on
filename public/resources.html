@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title id="page-title">Books & Resources — Pivot</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <div class="page container">
+    <div class="row between" style="margin-bottom:6px; align-items:flex-start;">
+      <div>
+        <h1 class="section-title">Books &amp; Resources Recommended by University Syllabus</h1>
+        <p class="section-sub">Find official books, reference materials, lab manuals, and learning resources recommended according to your university syllabus.</p>
+      </div>
+      <button class="btn btn-primary" id="add-university-btn" style="display:none; white-space:nowrap;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Add University
+      </button>
+    </div>
+
+    <p class="small muted" style="margin-bottom:18px;">Select your university to see its recommended books and study materials, organized by branch, semester and subject.</p>
+
+    <div class="grid" id="universities-grid"></div>
+  </div>
+
+  <footer class="site-footer">Pivot — Pass It On · Built for the campus community</footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/cards.js"></script>
+  <script src="/js/resources.js"></script>
+</body>
+</html>

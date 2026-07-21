@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Messages — Pivot</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <div class="page container">
+    <h1 class="section-title" style="margin-bottom:20px;">Conversations</h1>
+
+    <div class="messages-layout">
+      <div class="convo-list" id="convo-list">
+        <div style="padding:16px;">
+          <input type="text" id="convo-search" placeholder="Search" />
+        </div>
+      </div>
+
+      <div class="chat-col" id="chat-col">
+        <div class="empty-state" style="margin:auto;">
+          <h3>Select a conversation</h3>
+          <p>Pick a thread on the left, or connect with a seller from any listing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/messages.js"></script>
+</body>
+</html>

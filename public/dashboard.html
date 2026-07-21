@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — Pivot</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <div class="page container">
+    <div class="top-search-bar">
+      <span class="search-icon-left">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </span>
+      <input type="text" id="dash-search" placeholder="Search academic tools..." />
+    </div>
+
+    <div class="dash-hero-v2">
+      <div class="hero-copy">
+        <span class="highlight-badge" id="hero-eyebrow" style="margin-bottom:14px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l2.4 7.2H22l-6 4.6 2.4 7.2-6-4.6-6 4.6 2.4-7.2-6-4.6h7.6z"/></svg>
+          Welcome back
+        </span>
+        <h1>Find or Sell academic tools instantly 🚀</h1>
+        <p>Your trusted, campus-only marketplace — search by name, subject, category, or condition to find exactly what you need.</p>
+        <a href="/sell.html" class="btn btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Sell Now
+        </a>
+      </div>
+      <div class="hero-illustration" aria-hidden="true">
+        <div class="float-icon fi-1"><img src="/img/microscope.svg" alt="" /></div>
+        <div class="float-icon fi-2"><img src="/img/calculator.svg" alt="" /></div>
+        <div class="float-icon fi-3"><img src="/img/textbook.svg" alt="" /></div>
+        <div class="float-icon fi-4"><img src="/img/protractor.svg" alt="" /></div>
+        <div class="float-icon fi-5"><img src="/img/physics.svg" alt="" /></div>
+      </div>
+    </div>
+
+    <div class="category-strip" id="category-strip"></div>
+
+    <!-- Explore tile grid -->
+    <h2 class="section-title" style="margin-bottom:20px;">Explore Pivot</h2>
+    <div class="feature-grid" style="margin-bottom:48px;">
+      <a href="#recent-listings" class="feature-tile">
+        <span class="feature-icon-wrap" style="background:var(--blue-light);">
+          <img src="/img/microscope.svg" alt="" />
+        </span>
+        <h3>Featured Resources</h3>
+        <p>Hand-picked academic tools and gear trending with students right now.</p>
+      </a>
+      <a href="#recent-listings" class="feature-tile">
+        <span class="feature-icon-wrap" style="background:var(--accent-light);">
+          <img src="/img/calculator.svg" alt="" />
+        </span>
+        <h3>Recent Listings</h3>
+        <p>The newest textbooks, electronics and drafters just posted on campus.</p>
+      </a>
+      <a href="/resources.html" class="feature-tile">
+        <span class="feature-icon-wrap" style="background:var(--success-light);">
+          <img src="/img/textbook.svg" alt="" />
+        </span>
+        <h3>Recommended Resources</h3>
+        <p>Official books and study material recommended by your university syllabus.</p>
+      </a>
+      <a href="#student-network" class="feature-tile">
+        <span class="feature-icon-wrap" style="background:var(--warning-light);">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
+        <h3>Your Verified Student Network</h3>
+        <p>Every member is a verified student on your campus — meet safely, trade confidently.</p>
+      </a>
+      <a href="#student-network" class="feature-tile">
+        <span class="feature-icon-wrap" style="background:var(--danger-light);">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 5H4a1 1 0 0 0-1 1c0 3 2 5 4.5 5.3M17 5h3a1 1 0 0 1 1 1c0 3-2 5-4.5 5.3"/></svg>
+        </span>
+        <h3>Top Sellers</h3>
+        <p>See who's doing the most to keep resources moving on campus.</p>
+      </a>
+      <a href="/listings.html?saved=1" class="feature-tile">
+        <span class="feature-icon-wrap" style="background:var(--blue-light);">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </span>
+        <h3>Saved Items</h3>
+        <p>Everything you've bookmarked to come back to later.</p>
+      </a>
+    </div>
+
+    <div class="row between" style="margin-bottom:16px; scroll-margin-top:90px;" id="recent-listings">
+      <h2 class="section-title" style="margin-bottom:0;">Recently added</h2>
+      <a href="/listings.html?browse=1" class="btn btn-ghost btn-sm">View all →</a>
+    </div>
+    <div class="grid" id="recent-grid" style="margin-bottom:44px;"></div>
+
+    <div class="split" style="margin-bottom:48px;">
+      <div class="card" style="padding:24px;">
+        <h3 style="margin-bottom:8px;">Tips for a Faster Sale</h3>
+        <p class="muted small" style="margin-bottom:18px;">Simple things that help your listing sell quicker.</p>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="row gap-12" style="align-items:flex-start;">
+            <span class="feature-icon-wrap" style="background:var(--blue-light); width:38px; height:38px; flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </span>
+            <div><strong style="font-size:0.9rem;">Add clear photos</strong><div class="small muted">Listings with two or more photos get noticed faster.</div></div>
+          </div>
+          <div class="row gap-12" style="align-items:flex-start;">
+            <span class="feature-icon-wrap" style="background:var(--success-light); width:38px; height:38px; flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-4 4"/></svg>
+            </span>
+            <div><strong style="font-size:0.9rem;">Price it fairly</strong><div class="small muted">Check similar listings in Browse before you set a price.</div></div>
+          </div>
+          <div class="row gap-12" style="align-items:flex-start;">
+            <span class="feature-icon-wrap" style="background:var(--warning-light); width:38px; height:38px; flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <div><strong style="font-size:0.9rem;">Reply quickly</strong><div class="small muted">Fast replies to messages close deals sooner.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="student-network" style="padding:24px; scroll-margin-top:90px;">
+        <h3 style="margin-bottom:8px;">Your Verified Student Network</h3>
+        <p class="muted small" style="margin-bottom:18px;">Every member on Pivot is a verified student on your campus — meet safely, trade confidently.</p>
+
+        <div class="small muted" style="margin-bottom:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; font-size:0.72rem;">Top sellers this week</div>
+        <div class="stack gap-16" id="top-sellers"></div>
+      </div>
+    </div>
+
+    <!-- Pivot Philosophy -->
+    <div class="card philosophy-card">
+      <h2>Pivot Philosophy</h2>
+      <p class="philosophy-sub">Peer-to-Peer Campus Resource Exchange</p>
+      <div class="philosophy-list">
+        <div class="philosophy-item">
+          <span class="philosophy-emoji">🔄</span>
+          <div><strong>Reduce</strong> — Buy only when you truly need to.</div>
+        </div>
+        <div class="philosophy-item">
+          <span class="philosophy-emoji">♻️</span>
+          <div><strong>Reuse</strong> — Keep books, gadgets, and essentials circulating within the campus community.</div>
+        </div>
+        <div class="philosophy-item">
+          <span class="philosophy-emoji">🚀</span>
+          <div><strong>Reimagine</strong> — Change the way students consume, share, and support each other.</div>
+        </div>
+      </div>
+      <blockquote class="philosophy-quote">
+        Pivot isn't just a marketplace — it's a campus movement that transforms unused resources into new opportunities while building a more sustainable and connected student community.
+      </blockquote>
+    </div>
+
+    <h2 class="section-title" id="faq" style="margin-bottom:20px; scroll-margin-top:90px;">Frequently asked</h2>
+    <div class="card" id="faq-wrap" style="overflow:hidden;"></div>
+  </div>
+
+  <footer class="site-footer">
+    <div>Pivot — Pass It On · Built for the campus community</div>
+    <div class="footer-links">
+      <a href="/about.html">About</a>
+      <a href="#faq">FAQ</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/cards.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

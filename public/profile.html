@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title id="page-title">Profile — Pivot</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <div class="page container">
+    <div class="card" id="profile-header-card">
+      <div class="skeleton" style="height:120px; margin:24px;"></div>
+    </div>
+
+    <div class="stat-grid card" style="padding:10px;" id="stat-grid"></div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="listings">Listings</button>
+      <button class="tab-btn" data-tab="reviews">Reviews</button>
+      <button class="tab-btn" data-tab="saved" style="display:none;">Saved Items</button>
+    </div>
+
+    <div class="grid" id="tab-content"></div>
+  </div>
+
+  <footer class="site-footer">Pivot — Pass It On · Built for the campus community</footer>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/cards.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>
